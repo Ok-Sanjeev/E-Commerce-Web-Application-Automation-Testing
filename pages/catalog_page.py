@@ -1,6 +1,7 @@
 """Page Object for Product Catalog and Search page."""
 
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
 
 
@@ -8,6 +9,7 @@ class CatalogPage(BasePage):
     SEARCH_INPUT = (By.ID, "search-input")
     CATEGORY_FILTER = (By.ID, "category-filter")
     SEARCH_BTN = (By.ID, "search-btn")
+    PRODUCT_GRID = (By.ID, "product-grid")
     PRODUCT_CARDS = (By.CSS_SELECTOR, ".product-card")
     PRODUCT_NAMES = (By.CSS_SELECTOR, ".product-name")
     NO_RESULTS = (By.ID, "no-results")
@@ -19,9 +21,12 @@ class CatalogPage(BasePage):
         self.open("/catalog")
 
     def search(self, query: str = "", category: str = "All") -> None:
+        old_grid = self.find(self.PRODUCT_GRID)
         self.type_text(self.SEARCH_INPUT, query)
         self.select_by_value(self.CATEGORY_FILTER, category)
         self.click(self.SEARCH_BTN)
+        self.wait.until(EC.staleness_of(old_grid))
+        self.find_visible(self.PRODUCT_GRID)
 
     def get_product_names(self) -> list[str]:
         return [el.text.strip() for el in self.find_all(self.PRODUCT_NAMES)]
