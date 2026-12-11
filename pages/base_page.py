@@ -1,6 +1,6 @@
 """Base Page Object with reusable Selenium explicit waits and interactions."""
 
-from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import StaleElementReferenceException, TimeoutException, WebDriverException
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
@@ -35,7 +35,15 @@ class BasePage:
         """Click an element that triggers navigation/reload, wait for the old element to go stale, then wait for result."""
         trigger = self.wait.until(EC.element_to_be_clickable(click_locator))
         trigger.click()
-        self.wait.until(EC.staleness_of(trigger))
+
+        def _is_stale(_):
+            try:
+                trigger.is_enabled()
+                return False
+            except (StaleElementReferenceException, WebDriverException):
+                return True
+
+        self.wait.until(_is_stale)
         if check_visible:
             self.find_visible(result_locator)
         else:
