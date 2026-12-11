@@ -20,6 +20,7 @@ class LoginPage(BasePage):
         self.type_text(self.EMAIL_INPUT, email)
         self.type_text(self.PASSWORD_INPUT, password)
         self.click(self.LOGIN_BTN)
+        self.find_visible((By.CSS_SELECTOR, "#nav-user, #error-message"))
 
     def logout(self) -> None:
         self.click(self.NAV_LOGOUT)

@@ -32,6 +32,7 @@ class CatalogPage(BasePage):
         qty_input.clear()
         qty_input.send_keys(str(quantity))
         card.find_element(By.CSS_SELECTOR, ".add-to-cart-btn").click()
+        self.find_visible((By.CSS_SELECTOR, "#success-message, #error-message"))
 
     def is_add_to_cart_enabled(self, product_id: int) -> bool:
         card = self.find((By.CSS_SELECTOR, f'.product-card[data-product-id="{product_id}"]'))

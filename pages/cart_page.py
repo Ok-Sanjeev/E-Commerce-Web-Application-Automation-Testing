@@ -27,10 +27,12 @@ class CartPage(BasePage):
         qty_input.clear()
         qty_input.send_keys(str(quantity))
         row.find_element(By.CSS_SELECTOR, ".update-qty-btn").click()
+        self.find_visible((By.CSS_SELECTOR, "#success-message, #error-message"))
 
     def remove_item(self, product_id: int) -> None:
         row = self.find((By.CSS_SELECTOR, f'.cart-item[data-product-id="{product_id}"]'))
         row.find_element(By.CSS_SELECTOR, ".remove-item-btn").click()
+        self.find_visible((By.CSS_SELECTOR, "#success-message, #empty-cart-msg"))
 
     def proceed_to_checkout(self) -> None:
         self.click(self.PROCEED_CHECKOUT_BTN)
