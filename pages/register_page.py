@@ -22,8 +22,7 @@ class RegisterPage(BasePage):
         self.type_text(self.EMAIL_INPUT, email)
         self.type_text(self.PASSWORD_INPUT, password)
         self.type_text(self.CONFIRM_PASSWORD_INPUT, confirm_password)
-        self.click(self.SUBMIT_BTN)
-        self.find_visible((By.CSS_SELECTOR, "#success-message, #error-message"))
+        self.click_and_wait_reload(self.SUBMIT_BTN, (By.CSS_SELECTOR, "#success-message, #error-message"))
 
     def get_error_message(self) -> str:
         return self.get_text(self.ERROR_MSG)

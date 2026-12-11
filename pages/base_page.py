@@ -31,6 +31,16 @@ class BasePage:
         element = self.wait.until(EC.element_to_be_clickable(locator))
         element.click()
 
+    def click_and_wait_reload(self, click_locator: tuple[str, str], result_locator: tuple[str, str], check_visible: bool = True) -> None:
+        """Click an element that triggers navigation/reload, wait for the old element to go stale, then wait for result."""
+        trigger = self.wait.until(EC.element_to_be_clickable(click_locator))
+        trigger.click()
+        self.wait.until(EC.staleness_of(trigger))
+        if check_visible:
+            self.find_visible(result_locator)
+        else:
+            self.find(result_locator)
+
     def type_text(self, locator: tuple[str, str], text: str, clear: bool = True) -> None:
         element = self.find_visible(locator)
         if clear:

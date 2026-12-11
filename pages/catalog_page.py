@@ -21,12 +21,9 @@ class CatalogPage(BasePage):
         self.open("/catalog")
 
     def search(self, query: str = "", category: str = "All") -> None:
-        old_grid = self.find(self.PRODUCT_GRID)
         self.type_text(self.SEARCH_INPUT, query)
         self.select_by_value(self.CATEGORY_FILTER, category)
-        self.click(self.SEARCH_BTN)
-        self.wait.until(EC.staleness_of(old_grid))
-        self.find(self.PRODUCT_GRID)
+        self.click_and_wait_reload(self.SEARCH_BTN, self.PRODUCT_GRID, check_visible=False)
 
     def get_product_names(self) -> list[str]:
         return [el.text.strip() for el in self.find_all(self.PRODUCT_NAMES)]

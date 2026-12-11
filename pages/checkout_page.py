@@ -35,8 +35,7 @@ class CheckoutPage(BasePage):
         self.type_text(self.CARD_NUMBER_INPUT, card_number)
         self.type_text(self.EXPIRY_INPUT, expiry)
         self.type_text(self.CVV_INPUT, cvv)
-        self.click(self.PLACE_ORDER_BTN)
-        self.find_visible((By.CSS_SELECTOR, "#order-confirmation-heading, #error-message"))
+        self.click_and_wait_reload(self.PLACE_ORDER_BTN, (By.CSS_SELECTOR, "#order-confirmation-heading, #error-message"))
 
     def get_error_message(self) -> str:
         return self.get_text(self.ERROR_MSG)
