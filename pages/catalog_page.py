@@ -26,7 +26,7 @@ class CatalogPage(BasePage):
         self.select_by_value(self.CATEGORY_FILTER, category)
         self.click(self.SEARCH_BTN)
         self.wait.until(EC.staleness_of(old_grid))
-        self.find_visible(self.PRODUCT_GRID)
+        self.find(self.PRODUCT_GRID)
 
     def get_product_names(self) -> list[str]:
         return [el.text.strip() for el in self.find_all(self.PRODUCT_NAMES)]
